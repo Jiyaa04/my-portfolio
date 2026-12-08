@@ -1,5 +1,4 @@
 import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { MapPin, Mail, GraduationCap, Linkedin, Github, Code2 } from "lucide-react";
 import profileImage from "@/assets/profile-jiya.jpg";
 import { motion } from "framer-motion";
@@ -7,7 +6,7 @@ import { motion } from "framer-motion";
 const About = () => {
   const quickInfo = [
     { icon: MapPin, text: "Indore, India", color: "text-primary" },
-    { icon: GraduationCap, text: "PIEMR, B.Tech (AI & DS)", color: "text-secondary" },
+    { icon: GraduationCap, text: "B.Tech AI & Data Science graduate · PIEMR, Indore", color: "text-secondary" },
     { icon: Mail, text: "darwaijiya@gmail.com", color: "text-accent" },
   ];
 
@@ -81,7 +80,7 @@ const About = () => {
                 <span className="text-secondary">"""</span>
               </p>
               <p className="text-base leading-relaxed text-foreground/90 pl-4">
-                I'm a <span className="text-primary font-semibold">B.Tech student in Artificial Intelligence and Data Science</span> at PIEMR, Indore. I'm passionate about leveraging AI to solve real-world challenges — from computer vision to generative AI.
+                I recently graduated with a <span className="text-primary font-semibold">B.Tech in Artificial Intelligence and Data Science</span> from PIEMR, Indore. These days, I’m building Constell Technologies while working on practical AI, software, and automation projects.
               </p>
               <p className="text-base leading-relaxed text-foreground/90 pl-4">
                 Beyond coding, I'm a communicator, leader, and curious learner who believes innovation starts with curiosity.

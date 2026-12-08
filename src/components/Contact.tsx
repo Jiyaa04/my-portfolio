@@ -83,7 +83,7 @@ const Contact = () => {
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   placeholder="Your name"
                   required
-                  className="bg-white border-border/50 focus:border-primary"
+                  className="bg-card border-border/50 focus:border-primary"
                 />
               </div>
               <div>
@@ -97,7 +97,7 @@ const Contact = () => {
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   placeholder="your.email@example.com"
                   required
-                  className="bg-white border-border/50 focus:border-primary"
+                  className="bg-card border-border/50 focus:border-primary"
                 />
               </div>
               <div>

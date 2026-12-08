@@ -47,12 +47,12 @@ const Index = () => {
           <footer className="border-t border-primary/20 py-8 bg-card/50 neural-grid">
             <div className="container mx-auto px-4 text-center">
               <p className="text-muted-foreground font-mono text-sm">
-                <span className="text-secondary">#</span> © 2025 Jiya Darvai{" "}
+                <span className="text-secondary">#</span> © 2026 Jiya Darvai{" "}
                 <span className="text-primary">|</span> Built with passion for AI and innovation{" "}
                 <span className="text-accent">💚</span>
               </p>
               <p className="text-muted-foreground/60 font-mono text-xs mt-2">
-                // Powered by Python, Neural Networks & endless curiosity
+                // Built in Indore, with curiosity and care
               </p>
             </div>
           </footer>

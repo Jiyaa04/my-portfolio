@@ -7,6 +7,14 @@ import { motion } from "framer-motion";
 const Research = () => {
   const papers = [
     {
+      title: "Development of Quantum-Ready Digital Wallet using Blockchain by Integrating Post-Quantum Cryptography, Dynamic Fees, and Proof-of-Work Consensus",
+      description: "A blockchain wallet study integrating post-quantum cryptography, adaptive transaction fees, and Proof-of-Work consensus to explore security and performance in a quantum-ready digital payment system.",
+      status: "Published at IEEE Xplore",
+      conference: "IEEE Conference Publication · 2026",
+      keywords: ["Blockchain", "Post-Quantum Cryptography", "Dynamic Fees", "Proof of Work"],
+      link: "https://ieeexplore.ieee.org/document/11497715",
+    },
+    {
       title: "AI-powered BMS for EVs",
       description: "Developing an intelligent Battery Management System using machine learning to optimize battery performance, predict failures, and extend lifespan for electric vehicles.",
       status: "Under Review",

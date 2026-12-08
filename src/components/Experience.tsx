@@ -6,6 +6,14 @@ import { motion } from "framer-motion";
 const Experience = () => {
   const experiences = [
     {
+      company: "Constell Technologies",
+      role: "Founder",
+      duration: "Present",
+      skills: ["Custom Software", "AI Automation", "Web & App Development"],
+      description: "Building a technology company in Indore focused on custom software, AI automation, and web and app development.",
+      logo: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-4utZCz6txHATKUw5PiwOZPxClFv7Pv.png",
+    },
+    {
       company: "Cynapto Technologies Pvt. Ltd.",
       role: "AI Intern",
       duration: "Sept 2025 - Present",
@@ -43,7 +51,7 @@ const Experience = () => {
             &lt;experience /&gt;
           </span>
           <h2 className="text-4xl md:text-5xl font-heading font-bold mb-4">
-            Professional <span className="text-gradient">Internships</span>
+            Work & <span className="text-gradient">Experience</span>
           </h2>
           <p className="text-muted-foreground font-mono text-sm">
             // Real-world AI & ML implementations
@@ -63,8 +71,16 @@ const Experience = () => {
                 <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-4">
                   <div className="flex-1">
                     <div className="flex items-center gap-3 mb-3">
-                      <div className="p-3 rounded-xl bg-gradient-to-br from-primary/10 to-secondary/10 group-hover:from-primary/20 group-hover:to-secondary/20 transition-colors">
-                        <Briefcase className="w-5 h-5 text-primary" />
+                      <div className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-xl border border-border bg-card p-1">
+                        {exp.company === "Constell Technologies" ? (
+                          <img
+                            src="/images/constell-technologies.png"
+                            alt="Constell Technologies logo"
+                            className="h-full w-full object-contain"
+                          />
+                        ) : (
+                          <Briefcase className="h-5 w-5 text-primary" aria-hidden="true" />
+                        )}
                       </div>
                       <div>
                         <h3 className="text-xl font-heading font-bold text-foreground">
