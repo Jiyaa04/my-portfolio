@@ -64,8 +64,8 @@ export default {
         sm: "calc(var(--radius) - 4px)",
       },
       fontFamily: {
-        heading: ['DM Sans', 'sans-serif'],
-        body: ['DM Sans', 'sans-serif'],
+        heading: ['Orbitron', 'sans-serif'],
+        body: ['Poppins', 'sans-serif'],
       },
       keyframes: {
         "accordion-down": {

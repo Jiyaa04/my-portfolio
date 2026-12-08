@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
-import profileImage from "@/assets/profile-jiya.jpg";
+import { motion } from "framer-motion";
+import { ArrowDown, Terminal, Code2 } from "lucide-react";
 
 const Hero = () => {
   const scrollToSection = (id: string) => {
@@ -8,59 +8,158 @@ const Hero = () => {
   };
 
   return (
-    <section className="relative min-h-screen overflow-hidden bg-background">
-      <header className="container mx-auto flex items-center justify-between gap-6 px-6 py-6">
-        <a href="#home" aria-label="Jiya Darvai, home" className="flex items-center">
-          <img
-            src="/images/constell-technologies.png"
-            alt="Constell Technologies logo"
-            className="h-10 w-auto object-contain"
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-background via-card to-background neural-grid">
+      {/* Animated neural network nodes */}
+      <div className="absolute inset-0 overflow-hidden opacity-30">
+        {[...Array(30)].map((_, i) => (
+          <motion.div
+            key={i}
+            className="absolute w-1 h-1 bg-primary rounded-full"
+            style={{
+              left: `${Math.random() * 100}%`,
+              top: `${Math.random() * 100}%`,
+            }}
+            animate={{
+              scale: [1, 2, 1],
+              opacity: [0.3, 0.8, 0.3],
+            }}
+            transition={{
+              duration: 3 + Math.random() * 2,
+              repeat: Infinity,
+              delay: Math.random() * 2,
+            }}
           />
-        </a>
-        <nav aria-label="Main navigation" className="hidden items-center gap-6 text-sm text-muted-foreground sm:flex">
-          <a className="transition-colors hover:text-foreground" href="#about">About</a>
-          <a className="transition-colors hover:text-foreground" href="#experience">Work</a>
-          <a className="transition-colors hover:text-foreground" href="#research">Research</a>
-          <a className="transition-colors hover:text-foreground" href="#contact">Contact</a>
-        </nav>
-        <a href="mailto:darwaijiya@gmail.com" className="hidden items-center gap-1 text-sm font-medium text-primary sm:flex">
-          Say hello <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-        </a>
-      </header>
+        ))}
+      </div>
 
-      <div id="home" className="container mx-auto grid min-h-[calc(100vh-88px)] items-center gap-12 px-6 pb-20 pt-10 lg:grid-cols-[1.2fr_0.8fr]">
-        <div className="max-w-3xl">
-          <p className="mb-6 flex items-center gap-3 text-sm font-medium text-muted-foreground">
-            <span className="h-px w-10 bg-secondary" /> Indore, India · AI &amp; Data Science graduate
-          </p>
-          <h1 className="text-balance font-heading text-5xl font-semibold leading-[1.08] tracking-tight text-foreground md:text-7xl">
-            I’m Jiya — building useful things with <span className="text-primary">technology.</span>
-          </h1>
-          <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl">
-            Founder at Constell Technologies. I work across custom software, AI automation, and web and app development — with research that keeps me curious about what comes next.
-          </p>
-          <div className="mt-9 flex flex-wrap items-center gap-4">
-            <Button size="lg" onClick={() => scrollToSection("contact")} className="rounded-full px-7">
-              Let’s talk <ArrowUpRight className="ml-2 h-4 w-4" aria-hidden="true" />
+      {/* Connecting lines */}
+      <div className="absolute inset-0 overflow-hidden opacity-10">
+        {[...Array(15)].map((_, i) => (
+          <motion.div
+            key={i}
+            className="absolute h-px bg-gradient-to-r from-transparent via-primary to-transparent"
+            style={{
+              width: `${20 + Math.random() * 40}%`,
+              left: `${Math.random() * 80}%`,
+              top: `${Math.random() * 100}%`,
+              rotate: `${Math.random() * 360}deg`,
+            }}
+            animate={{
+              opacity: [0, 0.5, 0],
+            }}
+            transition={{
+              duration: 4 + Math.random() * 3,
+              repeat: Infinity,
+              delay: Math.random() * 2,
+            }}
+          />
+        ))}
+      </div>
+
+      <div className="container mx-auto px-4 relative z-10">
+        <div className="max-w-4xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="mb-8"
+          >
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-card/80 backdrop-blur-sm border border-primary/30 terminal-glow">
+              <Terminal className="w-4 h-4 text-primary animate-pulse" />
+              <span className="text-sm font-mono text-foreground">
+                <span className="text-primary">status:</span>{" "}
+                <span className="text-secondary">"available_for_opportunities"</span>
+              </span>
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="mb-6"
+          >
+            <h1 className="text-5xl md:text-7xl font-heading font-bold mb-4 leading-tight">
+              <span className="text-muted-foreground font-mono text-lg md:text-xl block mb-2">
+                &gt; print(
+                <span className="text-secondary">"Hello, World!"</span>)
+              </span>
+              <span className="block">Hi, I'm</span>
+              <span className="text-gradient block">Jiya Darvai</span>
+              <span className="text-primary">_</span>
+            </h1>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="mb-6 code-lines pl-4"
+          >
+            <p className="text-lg md:text-xl text-muted-foreground font-mono mb-2">
+              <span className="text-secondary">class</span>{" "}
+              <span className="text-foreground">JiyaDarvai</span>:
+            </p>
+            <p className="text-base md:text-lg text-muted-foreground font-mono pl-4">
+              <span className="text-secondary">def</span>{" "}
+              <span className="text-accent">__init__</span>(self):
+            </p>
+            <p className="text-sm md:text-base text-muted-foreground font-mono pl-8">
+              self.role = <span className="text-primary">"AI Enthusiast | ML Developer | Tech Explorer"</span>
+            </p>
+            <p className="text-sm md:text-base text-muted-foreground font-mono pl-8">
+              self.passion = <span className="text-primary">"Transforming ideas into intelligent systems"</span>
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+            className="flex flex-wrap gap-4 mb-12"
+          >
+            <a
+  href="https://drive.google.com/file/d/1xvw1mhNSfEoIBOY0lq6MAgrgS-f_cuQU/view?usp=drivesdk"
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  <Button
+    size="lg"
+    className="bg-primary hover:bg-primary/90 text-background border-0 px-8 rounded-lg terminal-glow group"
+  >
+    <Code2 className="w-5 h-5 mr-2 group-hover:rotate-12 transition-transform" />
+    My Resume
+  </Button>
+</a>
+
+            <Button
+              size="lg"
+              variant="outline"
+              onClick={() => scrollToSection("contact")}
+              className="border-2 border-primary/50 hover:bg-primary/10 hover:border-primary rounded-lg text-foreground"
+            >
+              <Terminal className="w-5 h-5 mr-2" />
+              Let's Connect
             </Button>
-            <a href="https://drive.google.com/file/d/1xvw1mhNSfEoIBOY0lq6MAgrgS-f_cuQU/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-primary">
-              View my resume
-            </a>
-          </div>
-          <button type="button" onClick={() => scrollToSection("about")} className="mt-16 inline-flex items-center gap-3 text-xs uppercase tracking-[0.18em] text-muted-foreground transition-colors hover:text-foreground">
-            A little more about me <ArrowDown className="h-4 w-4" aria-hidden="true" />
-          </button>
-        </div>
+          </motion.div>
 
-        <div className="relative mx-auto w-full max-w-md lg:justify-self-end">
-          <div className="overflow-hidden rounded-[2rem] border border-border bg-card p-3 shadow-xl">
-            <img src={profileImage} alt="Jiya Darvai" className="aspect-[4/5] w-full rounded-[1.5rem] object-cover" />
-          </div>
-          <div className="absolute -bottom-5 -left-6 max-w-[16rem] rounded-2xl border border-border bg-card p-4 shadow-lg sm:-left-10">
-            <p className="text-xs uppercase tracking-[0.16em] text-muted-foreground">Currently building</p>
-            <p className="mt-1 font-heading text-lg font-semibold text-foreground">Constell Technologies</p>
-            <p className="mt-1 text-sm text-muted-foreground">Software, AI automation &amp; digital products</p>
-          </div>
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.6 }}
+            className="text-center"
+          >
+            <motion.div
+              animate={{ y: [0, 10, 0] }}
+              transition={{ duration: 2, repeat: Infinity }}
+              className="inline-block"
+            >
+              <ArrowDown className="w-6 h-6 text-primary/60" />
+            </motion.div>
+            <p className="text-xs text-muted-foreground font-mono mt-2">
+              // scroll to explore
+            </p>
+          </motion.div>
         </div>
       </div>
     </section>
