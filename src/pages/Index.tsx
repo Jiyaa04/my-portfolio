@@ -1,64 +1,38 @@
-import { useState, useEffect } from "react";
-import { AnimatePresence } from "framer-motion";
+import { useCallback, useState } from "react";
 import Loader from "@/components/Loader";
+import VSCodeLayout from "@/components/VSCodeLayout";
 import Hero from "@/components/Hero";
-import GalleryMarquee from "@/components/GalleryMarquee";
 import About from "@/components/About";
-import Experience from "@/components/Experience";
-import Projects from "@/components/Projects";
-import Achievements from "@/components/Achievements";
-import Research from "@/components/Research";
 import Education from "@/components/Education";
+import Experience from "@/components/Experience";
 import Skills from "@/components/Skills";
+import Projects from "@/components/Projects";
+import Research from "@/components/Research";
+import GalleryMarquee from "@/components/GalleryMarquee";
 import Contact from "@/components/Contact";
 
 const Index = () => {
   const [loading, setLoading] = useState(true);
+  const handleComplete = useCallback(() => setLoading(false), []);
 
-  useEffect(() => {
-    // Prevent scroll during loading
-    if (loading) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
-  }, [loading]);
+  if (loading) return <Loader onComplete={handleComplete} />;
 
   return (
-    <>
-      <AnimatePresence>
-        {loading && <Loader onComplete={() => setLoading(false)} />}
-      </AnimatePresence>
-
-      {!loading && (
-        <div className="min-h-screen bg-background">
-          <Hero />
-          <GalleryMarquee />
-          <About />
-          <Experience />
-          <Skills />
-          <Projects />
-          <Achievements />
-          <Research />
-          <Education />
-          <Contact />
-          
-          {/* Footer */}
-          <footer className="border-t border-primary/20 py-8 bg-card/50 neural-grid">
-            <div className="container mx-auto px-4 text-center">
-              <p className="text-muted-foreground font-mono text-sm">
-                <span className="text-secondary">#</span> © 2025 Jiya Darvai{" "}
-                <span className="text-primary">|</span> Built with passion for AI and innovation{" "}
-                <span className="text-accent">💚</span>
-              </p>
-              <p className="text-muted-foreground/60 font-mono text-xs mt-2">
-                // Powered by Python, Neural Networks & endless curiosity
-              </p>
-            </div>
-          </footer>
-        </div>
-      )}
-    </>
+    <VSCodeLayout>
+      <div id="home">
+        <Hero />
+      </div>
+      <About />
+      <Education />
+      <Experience />
+      <Skills />
+      <Projects />
+      <Research />
+      <div id="achievements">
+        <GalleryMarquee />
+      </div>
+      <Contact />
+    </VSCodeLayout>
   );
 };
 

@@ -46,18 +46,18 @@ All colors MUST be HSL.
     --ring: 150 100% 45%;
 
     --radius: 0.5rem;
-    
+
     /* Neural Network Gradients */
     --gradient-primary: linear-gradient(135deg, hsl(150 100% 45%) 0%, hsl(180 100% 50%) 100%);
     --gradient-neural: linear-gradient(135deg, hsl(220 35% 6%) 0%, hsl(150 50% 10%) 50%, hsl(180 50% 10%) 100%);
     --gradient-code: linear-gradient(180deg, hsl(220 35% 8%) 0%, hsl(150 30% 8%) 100%);
-    
+
     /* Glowing Effects */
     --shadow-soft: 0 4px 20px hsl(150 100% 45% / 0.1);
     --shadow-medium: 0 8px 30px hsl(150 100% 45% / 0.2);
     --shadow-glow: 0 0 40px hsl(150 100% 45% / 0.4);
     --shadow-cyan-glow: 0 0 40px hsl(180 100% 50% / 0.4);
-    
+
     /* Animations */
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
@@ -69,19 +69,21 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground font-body antialiased;
-    font-family: 'Poppins', sans-serif;
-    background-image: 
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Fira Code', 'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace;
+    font-feature-settings: "liga" 1, "calt" 1;
+    background-image:
       radial-gradient(circle at 10% 20%, hsl(150 100% 45% / 0.03) 0%, transparent 50%),
       radial-gradient(circle at 90% 80%, hsl(180 100% 50% / 0.03) 0%, transparent 50%);
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Orbitron', sans-serif;
+    font-family: 'Fira Code', 'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace;
+    letter-spacing: -0.02em;
   }
-  
-  code, pre, .font-mono {
-    font-family: 'Fira Code', 'Courier New', monospace;
+
+  code, pre, .font-mono, .font-heading, .font-body {
+    font-family: 'Fira Code', 'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace;
   }
 }
 
@@ -90,32 +92,32 @@ All colors MUST be HSL.
     @apply bg-clip-text text-transparent;
     background-image: var(--gradient-primary);
   }
-  
+
   .soft-shadow {
     box-shadow: var(--shadow-soft);
   }
-  
+
   .medium-shadow {
     box-shadow: var(--shadow-medium);
   }
-  
+
   .glow-shadow {
     box-shadow: var(--shadow-glow);
   }
-  
+
   .neural-card {
     @apply bg-card/90 border border-primary/30 rounded-xl backdrop-blur-sm;
     box-shadow: 0 4px 20px hsl(150 100% 45% / 0.1), inset 0 1px 0 hsl(150 100% 45% / 0.1);
   }
-  
+
   .terminal-glow {
     box-shadow: 0 0 20px hsl(150 100% 45% / 0.3);
   }
-  
+
   .animate-float {
     animation: float 6s ease-in-out infinite;
   }
-  
+
   @keyframes float {
     0%, 100% {
       transform: translateY(0px);
@@ -124,11 +126,11 @@ All colors MUST be HSL.
       transform: translateY(-15px);
     }
   }
-  
+
   .animate-pulse-glow {
     animation: pulseGlow 2s ease-in-out infinite;
   }
-  
+
   @keyframes pulseGlow {
     0%, 100% {
       box-shadow: 0 0 10px hsl(150 100% 45% / 0.3);
@@ -137,11 +139,11 @@ All colors MUST be HSL.
       box-shadow: 0 0 30px hsl(150 100% 45% / 0.6);
     }
   }
-  
+
   .animate-fade-in {
     animation: fadeIn 0.6s ease-out;
   }
-  
+
   @keyframes fadeIn {
     from {
       opacity: 0;
@@ -152,11 +154,11 @@ All colors MUST be HSL.
       transform: translateY(0);
     }
   }
-  
+
   .animate-slide-up {
     animation: slideUp 0.5s ease-out;
   }
-  
+
   @keyframes slideUp {
     from {
       opacity: 0;
@@ -167,18 +169,18 @@ All colors MUST be HSL.
       transform: translateY(0);
     }
   }
-  
+
   .neural-grid {
-    background-image: 
+    background-image:
       linear-gradient(hsl(150 50% 15% / 0.3) 1px, transparent 1px),
       linear-gradient(90deg, hsl(150 50% 15% / 0.3) 1px, transparent 1px);
     background-size: 30px 30px;
   }
-  
+
   .code-lines {
     position: relative;
   }
-  
+
   .code-lines::before {
     content: '';
     position: absolute;
@@ -190,3 +192,69 @@ All colors MUST be HSL.
     box-shadow: 0 0 10px hsl(150 100% 45% / 0.5);
   }
 }
+
+/* =====================================================
+   VS Code theme
+   ===================================================== */
+
+/* Poori website ka size (pehle 16px tha). Aur chota chahiye toh 12px kar do */
+html {
+  font-size: 13px;
+}
+
+/* Black theme colors (sirf VSCodeLayout ke andar) */
+.vscode-theme {
+  --background: 0 0% 3%;
+  --foreground: 0 0% 83%;
+  --card: 0 0% 5%;
+  --card-foreground: 0 0% 83%;
+  --popover: 0 0% 5%;
+  --popover-foreground: 0 0% 83%;
+  --muted: 0 0% 11%;
+  --muted-foreground: 0 0% 60%;
+  --border: 0 0% 14%;
+  --input: 0 0% 8%;
+}
+
+/* Grid hata diya */
+.vscode-theme .neural-grid {
+  background-image: none !important;
+}
+
+/* Hero editor area ke hisaab se */
+.vscode-theme section.min-h-screen {
+  min-height: calc(100vh - 100px);
+}
+
+/* Editor ke andar container full width, side padding kam */
+.vscode-theme .container {
+  max-width: 100%;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+/* FIX: andar ke max-w wrappers ka auto-center hata diya,
+   taaki content line numbers ke paas left se start ho */
+.vscode-theme section .container > .max-w-2xl,
+.vscode-theme section .container > .max-w-4xl,
+.vscode-theme section .container > .max-w-5xl,
+.vscode-theme section .container > .max-w-6xl,
+.vscode-theme section .container > .max-w-7xl {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* VS Code jaisa scrollbar */
+.vsc-scroll::-webkit-scrollbar { width: 12px; }
+.vsc-scroll::-webkit-scrollbar-track { background: transparent; }
+.vsc-scroll::-webkit-scrollbar-thumb {
+  background: hsl(0 0% 100% / 0.15);
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+.vsc-scroll::-webkit-scrollbar-thumb:hover {
+  background: hsl(0 0% 100% / 0.28);
+  background-clip: content-box;
+}
+
+::selection { background: #264f78; }

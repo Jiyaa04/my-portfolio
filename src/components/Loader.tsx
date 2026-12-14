@@ -1,142 +1,129 @@
-import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion } from "framer-motion";
+
+const ASCII = [
+  "     ██╗██╗██╗   ██╗ █████╗ ",
+  "     ██║██║╚██╗ ██╔╝██╔══██╗",
+  "     ██║██║ ╚████╔╝ ███████║",
+  "██   ██║██║  ╚██╔╝  ██╔══██║",
+  "╚█████╔╝██║   ██║   ██║  ██║",
+  " ╚════╝ ╚═╝   ╚═╝   ╚═╝  ╚═╝",
+];
+const TOTAL = ASCII.reduce((n, l) => n + l.length, 0);
+
+const Caret = () => (
+  <span
+    aria-hidden="true"
+    className="loader-caret ml-0.5 inline-block h-[1.05em] w-[0.55em] bg-primary align-[-0.15em]"
+  />
+);
 
 const Loader = ({ onComplete }: { onComplete: () => void }) => {
-  const [displayedText, setDisplayedText] = useState("");
-  const [currentLine, setCurrentLine] = useState(0);
-  const [showCursor, setShowCursor] = useState(true);
+  const [lines, setLines] = useState<string[]>([""]);
+  const [done, setDone] = useState(false);
+  const [leaving, setLeaving] = useState(false);
 
-  const asciiLines = [
-    "     ██╗██╗██╗   ██╗ █████╗ ",
-    "     ██║██║╚██╗ ██╔╝██╔══██╗",
-    "     ██║██║ ╚████╔╝ ███████║",
-    "██   ██║██║  ╚██╔╝  ██╔══██║",
-    "╚█████╔╝██║   ██║   ██║  ██║",
-    " ╚════╝ ╚═╝   ╚═╝   ╚═╝  ╚═╝",
-  ];
+  // keep the latest callback without restarting the typing when the parent re-renders
+  const onCompleteRef = useRef(onComplete);
+  useEffect(() => {
+    onCompleteRef.current = onComplete;
+  }, [onComplete]);
 
   useEffect(() => {
-    if (currentLine >= asciiLines.length) {
-      setTimeout(() => {
-        onComplete();
-      }, 800);
-      return;
-    }
+    let cancelled = false;
+    const timers: number[] = [];
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const wait = (ms: number) =>
+      new Promise<void>((res) => {
+        timers.push(window.setTimeout(res, ms));
+      });
 
-    const line = asciiLines[currentLine];
-    let charIndex = 0;
+    setLines([""]);
 
-    const typingInterval = setInterval(() => {
-      if (charIndex <= line.length) {
-        setDisplayedText((prev) => {
-          const lines = prev.split("\n");
-          lines[currentLine] = line.substring(0, charIndex);
-          return lines.join("\n");
-        });
-        charIndex++;
-      } else {
-        clearInterval(typingInterval);
-        setTimeout(() => {
-          setCurrentLine((prev) => prev + 1);
-          setDisplayedText((prev) => prev + "\n");
-        }, 50);
+    (async () => {
+      await wait(reduce ? 0 : 250);
+      for (let i = 0; i < ASCII.length; i++) {
+        const line = ASCII[i];
+        for (let c = 1; c <= line.length; c++) {
+          if (cancelled) return;
+          setLines((prev) => {
+            const next = prev.slice();
+            next[i] = line.slice(0, c);
+            return next;
+          });
+          // uneven keystrokes read as typed by a person, not a loop
+          if (!reduce) await wait(7 + Math.random() * 12);
+        }
+        if (cancelled) return;
+        if (i < ASCII.length - 1) setLines((prev) => [...prev, ""]);
+        await wait(reduce ? 0 : 50 + Math.random() * 60);
       }
-    }, 15);
+      if (cancelled) return;
+      setDone(true);
+      await wait(reduce ? 300 : 700);
+      if (cancelled) return;
+      setLeaving(true);
+      await wait(reduce ? 0 : 400);
+      if (cancelled) return;
+      onCompleteRef.current();
+    })();
 
-    return () => clearInterval(typingInterval);
-  }, [currentLine, onComplete]);
-
-  useEffect(() => {
-    const cursorInterval = setInterval(() => {
-      setShowCursor((prev) => !prev);
-    }, 500);
-    return () => clearInterval(cursorInterval);
+    return () => {
+      cancelled = true;
+      timers.forEach(clearTimeout);
+    };
   }, []);
 
+  const typed = lines.reduce((n, l) => n + l.length, 0);
+  const pct = Math.min(100, Math.round((typed / TOTAL) * 100));
+
   return (
-    <AnimatePresence>
-      <motion.div
-        initial={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.5 }}
-        className="fixed inset-0 z-50 flex items-center justify-center bg-background neural-grid"
-      >
-        {/* Neural network connections in background */}
-        <div className="absolute inset-0 overflow-hidden opacity-20">
-          {[...Array(15)].map((_, i) => (
-            <motion.div
-              key={i}
-              className="absolute w-1 h-1 bg-primary rounded-full"
-              style={{
-                left: `${Math.random() * 100}%`,
-                top: `${Math.random() * 100}%`,
-              }}
-              animate={{
-                scale: [1, 1.5, 1],
-                opacity: [0.3, 0.8, 0.3],
-              }}
-              transition={{
-                duration: 2 + Math.random() * 2,
-                repeat: Infinity,
-                delay: Math.random() * 2,
-              }}
-            />
-          ))}
+    <motion.div
+      animate={{ opacity: leaving ? 0 : 1 }}
+      transition={{ duration: 0.4, ease: "easeOut" }}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-background px-4"
+      role="status"
+      aria-label="Loading portfolio"
+    >
+      <style>{`
+        .loader-caret{animation:loader-caret 1s steps(1) infinite}
+        @keyframes loader-caret{0%,49%{opacity:1}50%,100%{opacity:0}}
+        @media (prefers-reduced-motion: reduce){.loader-caret{animation:none}}
+      `}</style>
+
+      <div className="w-full max-w-md overflow-hidden rounded-md border border-border bg-card">
+        <div className="border-b border-border px-4 py-2 font-mono text-xs text-muted-foreground">
+          ~/jiya-portfolio
         </div>
 
-        <div className="relative z-10 p-8 neural-card terminal-glow">
-          <div className="mb-4 flex items-center gap-2">
-            <div className="w-3 h-3 rounded-full bg-destructive"></div>
-            <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
-            <div className="w-3 h-3 rounded-full bg-primary"></div>
-            <span className="ml-3 text-sm text-muted-foreground font-mono">
-              ~/jiya-portfolio
+        <div className="p-5 md:p-8">
+          <div className="flex items-start gap-3">
+            <span className="select-none font-mono text-sm text-muted-foreground">$</span>
+            <pre className="m-0 whitespace-pre font-mono text-[11px] leading-tight text-primary sm:text-base md:text-xl">
+              {lines.join("\n")}
+              {!done && <Caret />}
+            </pre>
+          </div>
+
+          {done && (
+            <div className="mt-5 flex items-center gap-3 font-mono text-sm">
+              <span className="text-muted-foreground">$</span>
+              <span className="text-secondary">Loading portfolio...</span>
+              <Caret />
+            </div>
+          )}
+
+          <div className="mt-6 flex items-center gap-3">
+            <div className="h-[3px] flex-1 bg-border">
+              <div className="h-full bg-primary" style={{ width: `${pct}%` }} />
+            </div>
+            <span className="w-9 text-right font-mono text-xs tabular-nums text-muted-foreground">
+              {pct}%
             </span>
           </div>
-
-          <div className="code-lines pl-4">
-            <div className="flex items-start gap-2">
-              <span className="text-primary font-mono text-sm">$ </span>
-              <div>
-                <pre className="text-base md:text-xl font-mono text-primary leading-tight whitespace-pre">
-                  {displayedText}
-                  {showCursor && currentLine < asciiLines.length && (
-                    <span className="inline-block w-2 h-5 bg-primary ml-1 animate-pulse"></span>
-                  )}
-                </pre>
-              </div>
-            </div>
-
-            {currentLine >= asciiLines.length && (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                className="mt-4 flex items-center gap-2"
-              >
-                <span className="text-primary font-mono text-sm">$ </span>
-                <span className="text-secondary font-mono text-sm">
-                  Loading portfolio...
-                </span>
-                <motion.span
-                  animate={{ opacity: [1, 0, 1] }}
-                  transition={{ duration: 1, repeat: Infinity }}
-                  className="text-secondary"
-                >
-                  █
-                </motion.span>
-              </motion.div>
-            )}
-          </div>
-
-          <motion.div
-            initial={{ width: 0 }}
-            animate={{ width: `${(currentLine / asciiLines.length) * 100}%` }}
-            transition={{ duration: 0.3 }}
-            className="mt-6 h-1 bg-gradient-to-r from-primary via-secondary to-accent rounded-full terminal-glow"
-          />
         </div>
-      </motion.div>
-    </AnimatePresence>
+      </div>
+    </motion.div>
   );
 };
 

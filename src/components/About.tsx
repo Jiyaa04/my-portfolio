@@ -1,25 +1,39 @@
-import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { MapPin, Mail, GraduationCap, Linkedin, Github, Code2 } from "lucide-react";
+import { Mail, Linkedin, Github, Code2, MessageCircle } from "lucide-react";
 import profileImage from "@/assets/profile-jiya.jpg";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 const About = () => {
-  const quickInfo = [
-    { icon: MapPin, text: "Indore, India", color: "text-primary" },
-    { icon: GraduationCap, text: "PIEMR, B.Tech (AI & DS)", color: "text-secondary" },
-    { icon: Mail, text: "darwaijiya@gmail.com", color: "text-accent" },
-  ];
+  const reduce = useReducedMotion();
 
   const socialLinks = [
-    { icon: Linkedin, href: "https://www.linkedin.com/in/jiya-darvai-baa061265/", label: "LinkedIn" },
-    { icon: Github, href: "https://github.com/Jiyaa04", label: "GitHub" },
+    {
+      icon: Linkedin,
+      href: "https://www.linkedin.com/in/jiya-darvai-baa061265/",
+      label: "LinkedIn",
+    },
+    {
+      icon: Github,
+      href: "https://github.com/Jiyaa04",
+      label: "GitHub",
+    },
+    {
+      icon: MessageCircle,
+      href: "https://wa.me/919753450189",
+      label: "WhatsApp",
+    },
   ];
 
+  // One look for every contact link, so they read as a set.
+  const linkClass =
+    "inline-flex items-center gap-2.5 rounded-lg border border-border/60 bg-card/40 px-4 py-2.5 font-mono text-sm text-foreground/90 transition-colors hover:border-primary/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50";
+
   return (
-    <section id="about" className="py-20 relative bg-gradient-to-b from-background via-card/30 to-background">
+    <section
+      id="about"
+      className="py-20 relative bg-gradient-to-b from-background via-card/30 to-background"
+    >
       <div className="absolute inset-0 neural-grid opacity-20"></div>
-      
+
       <div className="container mx-auto px-4 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -42,95 +56,76 @@ const About = () => {
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-12 items-start max-w-6xl mx-auto">
+        <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-center max-w-5xl mx-auto">
           {/* Profile Image */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="relative group"
+            initial={{ opacity: 0, y: reduce ? 0 : 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            viewport={{ once: true, margin: "-60px" }}
+            className="relative mx-auto w-full max-w-sm md:max-w-none"
           >
-            <div className="absolute -inset-4 bg-gradient-to-r from-primary via-secondary to-accent rounded-2xl blur-2xl opacity-30 group-hover:opacity-50 transition duration-500 animate-pulse-glow" />
-            <div className="relative">
-              <div className="absolute inset-0 border-2 border-primary/50 rounded-2xl transform rotate-3 group-hover:rotate-6 transition-transform"></div>
-              <div className="absolute inset-0 border-2 border-secondary/50 rounded-2xl transform -rotate-3 group-hover:-rotate-6 transition-transform"></div>
-              <img
-                src={profileImage}
-                alt="Jiya Darvai - AI & ML Developer"
-                className="relative w-full rounded-2xl shadow-2xl border-2 border-primary/30"
-              />
-              {/* Corner brackets */}
-              <div className="absolute top-2 left-2 w-8 h-8 border-t-2 border-l-2 border-primary"></div>
-              <div className="absolute top-2 right-2 w-8 h-8 border-t-2 border-r-2 border-secondary"></div>
-              <div className="absolute bottom-2 left-2 w-8 h-8 border-b-2 border-l-2 border-secondary"></div>
-              <div className="absolute bottom-2 right-2 w-8 h-8 border-b-2 border-r-2 border-primary"></div>
-            </div>
+            {/* A single, still offset outline behind the photo */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 translate-x-3 translate-y-3 rounded-lg border border-primary/40"
+            />
+            <img
+              src={profileImage}
+              alt="Jiya Darvai - AI & ML Developer"
+              className="relative w-full rounded-lg border border-border/60 object-cover shadow-lg"
+            />
           </motion.div>
 
           {/* About Content */}
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="space-y-6"
+            initial={{ opacity: 0, y: reduce ? 0 : 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.08 }}
+            viewport={{ once: true, margin: "-60px" }}
+            className="space-y-8"
           >
-            <Card className="neural-card p-6 space-y-4 code-lines">
-              <p className="text-base leading-relaxed text-foreground/90 font-mono text-sm">
-                <span className="text-secondary">"""</span>
-              </p>
-              <p className="text-base leading-relaxed text-foreground/90 pl-4">
-                I'm a <span className="text-primary font-semibold">B.Tech student in Artificial Intelligence and Data Science</span> at PIEMR, Indore. I'm passionate about leveraging AI to solve real-world challenges — from computer vision to generative AI.
-              </p>
-              <p className="text-base leading-relaxed text-foreground/90 pl-4">
-                Beyond coding, I'm a communicator, leader, and curious learner who believes innovation starts with curiosity.
-              </p>
-              <p className="text-base leading-relaxed text-foreground/90 font-mono text-sm">
-                <span className="text-secondary">"""</span>
-              </p>
-            </Card>
-
-            {/* Quick Info Cards */}
-            <div className="space-y-3">
-              {quickInfo.map((info, index) => {
-                const Icon = info.icon;
-                return (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, x: 20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.4, delay: index * 0.1 }}
-                    viewport={{ once: true }}
-                  >
-                    <Card className="neural-card p-4 hover:border-primary/50 transition-all cursor-pointer group">
-                      <div className="flex items-center gap-3">
-                        <Icon className={`w-5 h-5 ${info.color} group-hover:scale-110 transition-transform`} />
-                        <span className="text-foreground/90 font-mono text-sm">{info.text}</span>
-                      </div>
-                    </Card>
-                  </motion.div>
-                );
-              })}
+            {/* The docstring: quotes in mono, body indented like code */}
+            <div className="rounded-lg border border-border/60 bg-card/40 p-6">
+              <p className="font-mono text-sm text-muted-foreground">"""</p>
+              <div className="my-3 space-y-4 border-l border-border pl-5">
+                <p className="text-base leading-relaxed text-foreground/90">
+                  Hey it's Jiya. I am{" "}
+                  <span className="text-primary font-semibold">
+                    a B tech in Artificial Intelligence and Data Science
+                    graduate .
+                  </span>{" "}
+                  I am passionate about leveraging AI to solve real world
+                  challenges.
+                </p>
+                <p className="text-base leading-relaxed text-foreground/90">
+                  Beyond coding, I am a well communicator, leader a curious
+                  learner who believes in technology finds its true purpose when
+                  used to empower the marginalized.
+                </p>
+              </div>
+              <p className="font-mono text-sm text-muted-foreground">"""</p>
             </div>
 
-            {/* Social Links */}
-            <div className="flex gap-3">
-              {socialLinks.map((link, index) => {
+            {/* Contact */}
+            <div className="flex flex-wrap gap-3">
+              <a href="mailto:darwaijiya@gmail.com" className={linkClass}>
+                <Mail className="w-4 h-4 text-primary" aria-hidden="true" />
+                darwaijiya@gmail.com
+              </a>
+              {socialLinks.map((link) => {
                 const Icon = link.icon;
                 return (
-                  <motion.a
-                    key={index}
+                  <a
+                    key={link.label}
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    className="flex items-center gap-2 px-6 py-3 bg-primary/10 hover:bg-primary/20 border-2 border-primary/30 hover:border-primary text-foreground rounded-lg terminal-glow transition-all"
+                    className={linkClass}
                   >
-                    <Icon className="w-5 h-5 text-primary" />
-                    <span className="font-mono text-sm">{link.label}</span>
-                  </motion.a>
+                    <Icon className="w-4 h-4 text-primary" aria-hidden="true" />
+                    {link.label}
+                  </a>
                 );
               })}
             </div>
