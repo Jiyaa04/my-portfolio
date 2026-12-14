@@ -119,7 +119,7 @@ const Hero = () => {
             className="flex flex-wrap gap-4 mb-12"
           >
             <a
-  href="https://drive.google.com/file/d/1xvw1mhNSfEoIBOY0lq6MAgrgS-f_cuQU/view?usp=drivesdk"
+  href="https://drive.google.com/file/d/1FvkjQ5IdgvZrRqD8i_2ObRmWm3Kz3_ky/view?usp=sharing"
   target="_blank"
   rel="noopener noreferrer"
 >
